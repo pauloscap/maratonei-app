@@ -90,16 +90,14 @@ const supabase = getSupa();export default function Notificacoes() {
   }
 
   function textoNotificacao(n) {
-    if (n.tipo === 'seguiu') {
-      return ' começou a seguir você'
-    }
-    if (n.tipo === 'comentou') {
-      return ` comentou em ${n.serie?.titulo} T${n.temporada_numero}E${n.episodio_numero}`
-    }
+    if (n.tipo === 'desafio') return n.atividade_titulo || 'O desafio diário de dezembro já começou!'
+    if (n.tipo === 'seguiu') return ' começou a seguir você'
+    if (n.tipo === 'comentou') return ` comentou em ${n.serie?.titulo} T${n.temporada_numero}E${n.episodio_numero}`
     return ''
   }
 
   function linkNotificacao(n) {
+    if (n.tipo === 'desafio') return '/perfil'
     if (n.tipo === 'seguiu') return `/perfil/${n.autor_id}`
     if (n.tipo === 'comentou') return `/serie/${n.serie_id}`
     return '/'
@@ -129,15 +127,19 @@ const supabase = getSupa();export default function Notificacoes() {
               cursor: 'pointer'
             }}>
               <div style={{display: 'flex', gap: '12px', alignItems: 'center'}}>
-                <img
-                  src={n.autor?.avatar_url || 'https://via.placeholder.com/40'}
-                  alt={n.autor?.nome}
-                  style={{width: '40px', height: '40px', borderRadius: '50%'}}
-                />
+                {n.tipo === 'desafio' ? (
+                  <div aria-hidden="true" style={{width:'40px',height:'40px',borderRadius:'50%',background:'#FFD400',display:'grid',placeItems:'center',fontSize:21}}>🍿</div>
+                ) : (
+                  <img
+                    src={n.autor?.avatar_url || 'https://via.placeholder.com/40'}
+                    alt={n.autor?.nome}
+                    style={{width: '40px', height: '40px', borderRadius: '50%'}}
+                  />
+                )}
                 <div style={{flex: 1}}>
                   <p style={{color: '#fff', fontSize: '14px'}}>
-                    <span style={{color: '#FACC15', fontWeight: 'bold'}}>{n.autor?.nome || 'Alguém'}</span>
-                    {textoNotificacao(n)}
+                    <span style={{color: '#FACC15', fontWeight: 'bold'}}>{n.tipo === 'desafio' ? 'Maratonei' : (n.autor?.nome || 'Alguém')}</span>
+                    {n.tipo === 'desafio' ? `: ${textoNotificacao(n)}` : textoNotificacao(n)}
                   </p>
                   <p style={{color: '#94A3B8', fontSize: '12px'}}>
                     {tempoAtras(n.created_at)}
