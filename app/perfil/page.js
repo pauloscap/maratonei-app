@@ -254,7 +254,7 @@ export default function Perfil(){
               </div>
             )})}
           </div>
-          <div onClick={()=>setShowPuzzle(true)} style={{marginTop:12, background:"#FFD400", color:"#000", borderRadius:10, padding:"8px 10px", fontSize:11, textAlign:"center", fontWeight:900, cursor:"pointer"}}>🧩 Ver quebra-cabeça • {pecasDesbloqueadas}/30 peças</div>
+          <div onClick={()=>setShowPuzzle(true)} style={{marginTop:12, background:"#FFD400", color:"#000", borderRadius:10, padding:"8px 10px", fontSize:11, textAlign:"center", fontWeight:900, cursor:"pointer"}}>🧩 Ver quebra-cabeça • {pecasDesbloqueadas}/31 peças</div>
         </div>
 
         <div style={{display:"grid", gridTemplateColumns:"1fr 1fr", gap:10}}>
@@ -321,7 +321,7 @@ export default function Perfil(){
               <button onClick={()=>setShowPuzzle(false)} style={{width:32,height:32,borderRadius:999,background:"#ffffff12",border:"1px solid #ffffff15",color:"#fff"}}>✕</button>
             </div>
             <div style={{background:"#12182F", border:"1px solid #FFD40033", borderRadius:16, padding:12, marginBottom:12}}>
-              <div style={{fontSize:12, lineHeight:1.5, fontWeight:700}}>Desafio de outubro</div>
+              <div style={{fontSize:12, lineHeight:1.5, fontWeight:700}}>Desafio de dezembro</div>
               <div style={{fontSize:12, lineHeight:1.5, marginTop:4}}>Série do mês: Harry Potter e a Pedra Filosofal. Complete os check-ins diários durante dezembro para liberar as 31 peças do cartaz. Cada check-in = 1 peça.</div>
               <div style={{marginTop:10, display:"flex", gap:8, alignItems:"center"}}>
                 <img src={posterOutubro} alt="Harry Potter e a Pedra Filosofal – série HBO" style={{width:56, height:84, borderRadius:8, objectFit:"cover", border:"1px solid #ffffff15"}} />
@@ -329,7 +329,7 @@ export default function Perfil(){
                   <div style={{fontSize:13, fontWeight:900}}>Harry Potter • A Pedra Filosofal</div>
                   <div style={{fontSize:11, opacity:0.6, marginTop:2}}>Série do mês de dezembro • 31 peças para liberar</div>
                   <div style={{marginTop:8, height:6, background:"#ffffff14", borderRadius:99, overflow:"hidden"}}><div style={{width:`${(pecasDesbloqueadas/31)*100}%`, height:"100%", background:"#FFD400"}}/></div>
-                  <div style={{fontSize:10, opacity:0.5, marginTop:4}}>{pecasDesbloqueadas}/30 peças</div>
+                  <div style={{fontSize:10, opacity:0.5, marginTop:4}}>{pecasDesbloqueadas}/31 peças</div>
                 </div>
               </div>
               {pecasDesbloqueadas===30 && <button onClick={abrirShareBanner} style={{width:"100%", marginTop:10, background:"#22c55e", color:"#fff", border:0, borderRadius:10, padding:"10px", fontWeight:900, fontSize:12}}>↗ Compartilhar Desafio Completo</button>}
