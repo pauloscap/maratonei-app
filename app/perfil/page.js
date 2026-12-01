@@ -71,14 +71,14 @@ export default function Perfil(){
   const [loading,setLoading]=useState(true)
 
   useEffect(()=>{
-    async function getRingsOfPowerSeason3(){
+    async function getHarryPotterSeriesPoster(){
       try{
-        const r = await fetch(`https://api.themoviedb.org/3/tv/84773/season/3?api_key=${TMDB_KEY}&language=pt-BR`)
+        const r = await fetch(`https://api.themoviedb.org/3/tv/224377?api_key=${TMDB_KEY}&language=pt-BR`)
         const j = await r.json()
         if(j.poster_path) setPosterOutubro(TMDB_IMG_BIG + j.poster_path)
       }catch{}
     }
-    getRingsOfPowerSeason3()
+    getHarryPotterSeriesPoster()
   },[])
 
   useEffect(()=>{
@@ -143,8 +143,8 @@ export default function Perfil(){
   }
 
   function abrirShareBanner(){
-    const texto = `Completei o Desafio de Outubro do Maratonei App! 🧩 Montei o cartaz de Os Anéis de Poder - 3ª temporada com 30 check-ins! Vem organizar seus filmes também: ${SITE_URL}`
-    setShareData({ tipo: 'banner', titulo: 'Desafio Outubro Completo!', emoji: '🧩', texto, subtexto: `Os Anéis de Poder • 3ª temporada • 30/30 peças`, imagem: posterOutubro, cor: "#22c55e" })
+    const texto = `Completei o Desafio de Dezembro do Maratonei App! ⚡ Montei o cartaz oficial de Harry Potter e a Pedra Filosofal com 31 check-ins! Vem organizar seus filmes também: ${SITE_URL}`
+    setShareData({ tipo: 'banner', titulo: 'Desafio Dezembro Completo!', emoji: '🧩', texto, subtexto: `Harry Potter • A Pedra Filosofal • 31/31 peças`, imagem: posterOutubro, cor: "#22c55e" })
     setShowShare(true)
   }
 
@@ -198,7 +198,7 @@ export default function Perfil(){
       const d = new Date(dataStr+"T12:00:00")
       return d.getMonth()===mesAtual && d.getFullYear()===anoAtual
     })
-    return Math.min(30, checkinsDoMes.length)
+    return Math.min(31, checkinsDoMes.length)
   },[cks])
 
   const calendario = useMemo(()=>{
@@ -231,7 +231,7 @@ export default function Perfil(){
           </div>
           <div style={{flex:1}}>
             <div style={{fontWeight:900, fontSize:15, display:"flex", gap:6, alignItems:"center"}}>{nome} <span style={{fontSize:9, background:streak>1?"#FFD40022":"#38bdf822", color:streak>1?"#FFD400":"#38bdf8", border:"1px solid #ffffff15", padding:"2px 6px", borderRadius:99}}>{streak>0? "🍿" : "🧊"} {streak} dias</span></div>
-            <div style={{fontSize:12, opacity:.6, marginTop:2}}>Nível {stats.n} • {conquistaAtual? conquistaAtual.emoji+" "+conquistaAtual.nome : "Sem conquista"} • {pecasDesbloqueadas}/30 peças</div>
+            <div style={{fontSize:12, opacity:.6, marginTop:2}}>Nível {stats.n} • {conquistaAtual? conquistaAtual.emoji+" "+conquistaAtual.nome : "Sem conquista"} • {pecasDesbloqueadas}/31 peças</div>
             <div style={{height:6, background:"#ffffff14", borderRadius:99, marginTop:8, overflow:"hidden"}}><div style={{width:progresso+"%", height:"100%", background:"linear-gradient(90deg,#FFD400,#FFA600)"}}/></div>
           </div>
           <button onClick={doCheck} disabled={fezHoje} style={{minWidth:96, height:44, borderRadius:999, border:0, background:fezHoje?"#22c55e":"#FFD400", color:fezHoje?"#fff":"#000", fontWeight:900, cursor:fezHoje?"default":"pointer", fontSize:12}}>{fezHoje? "✓ Hoje" : "☑ Check-in"}</button>
@@ -317,18 +317,18 @@ export default function Perfil(){
         <div style={{position:"fixed", inset:0, background:"rgba(0,0,0,0.9)", backdropFilter:"blur(10px)", zIndex:10001, padding:14, overflowY:"auto"}}>
           <div style={{maxWidth:560, margin:"0 auto"}}>
             <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:12}}>
-              <b style={{fontSize:16}}>Desafio de outubro</b>
+              <b style={{fontSize:16}}>Desafio de dezembro</b>
               <button onClick={()=>setShowPuzzle(false)} style={{width:32,height:32,borderRadius:999,background:"#ffffff12",border:"1px solid #ffffff15",color:"#fff"}}>✕</button>
             </div>
             <div style={{background:"#12182F", border:"1px solid #FFD40033", borderRadius:16, padding:12, marginBottom:12}}>
               <div style={{fontSize:12, lineHeight:1.5, fontWeight:700}}>Desafio de outubro</div>
-              <div style={{fontSize:12, lineHeight:1.5, marginTop:4}}>Série do mês: Os Anéis de Poder - 3ª temporada. Complete os check-ins diários para liberar as peças. Cada check-in = 1 peça.</div>
+              <div style={{fontSize:12, lineHeight:1.5, marginTop:4}}>Série do mês: Harry Potter e a Pedra Filosofal. Complete os check-ins diários durante dezembro para liberar as 31 peças do cartaz. Cada check-in = 1 peça.</div>
               <div style={{marginTop:10, display:"flex", gap:8, alignItems:"center"}}>
-                <img src={posterOutubro} alt="Os Anéis de Poder - 3ª temporada" style={{width:56, height:84, borderRadius:8, objectFit:"cover", border:"1px solid #ffffff15"}} />
+                <img src={posterOutubro} alt="Harry Potter e a Pedra Filosofal – série HBO" style={{width:56, height:84, borderRadius:8, objectFit:"cover", border:"1px solid #ffffff15"}} />
                 <div style={{flex:1}}>
-                  <div style={{fontSize:13, fontWeight:900}}>Os Anéis de Poder • 3ª temporada</div>
-                  <div style={{fontSize:11, opacity:0.6, marginTop:2}}>Série do mês de outubro • 30 peças para liberar</div>
-                  <div style={{marginTop:8, height:6, background:"#ffffff14", borderRadius:99, overflow:"hidden"}}><div style={{width:`${(pecasDesbloqueadas/30)*100}%`, height:"100%", background:"#FFD400"}}/></div>
+                  <div style={{fontSize:13, fontWeight:900}}>Harry Potter • A Pedra Filosofal</div>
+                  <div style={{fontSize:11, opacity:0.6, marginTop:2}}>Série do mês de dezembro • 31 peças para liberar</div>
+                  <div style={{marginTop:8, height:6, background:"#ffffff14", borderRadius:99, overflow:"hidden"}}><div style={{width:`${(pecasDesbloqueadas/31)*100}%`, height:"100%", background:"#FFD400"}}/></div>
                   <div style={{fontSize:10, opacity:0.5, marginTop:4}}>{pecasDesbloqueadas}/30 peças</div>
                 </div>
               </div>
@@ -336,7 +336,7 @@ export default function Perfil(){
             </div>
             <div style={{background:"#000", borderRadius:16, overflow:"hidden", border:"1px solid #ffffff15"}}>
               <div style={{display:"grid", gridTemplateColumns:"repeat(5,1fr)", gap:2, background:"#000", padding:2}}>
-                {Array.from({length:30}).map((_,i)=>{
+                {Array.from({length:31}).map((_,i)=>{
                   const liberada = i < pecasDesbloqueadas
                   const col = i % 5
                   const row = Math.floor(i / 5)
@@ -348,8 +348,8 @@ export default function Perfil(){
                       background:"#111",
                       borderRadius:4,
                       backgroundImage:`url(${posterOutubro})`,
-                      backgroundSize:"500% 600%",
-                      backgroundPosition:`${col * 25}% ${row * 20}%`,
+                      backgroundSize:"500% 700%",
+                      backgroundPosition:`${col * 25}% ${row * (100/6)}%`,
                       filter: liberada? "none" : "blur(12px) brightness(0.25)"
                     }}>
                       {!liberada && <div style={{position:"absolute", inset:0, display:"grid", placeItems:"center", fontSize:16, background:"rgba(0,0,0,0.45)"}}>🔒</div>}
@@ -358,7 +358,7 @@ export default function Perfil(){
                 })}
               </div>
             </div>
-            {pecasDesbloqueadas===30 && <div style={{marginTop:12, background:"#22c55e", color:"#fff", borderRadius:12, padding:"12px", textAlign:"center", fontWeight:900}}>🎉 Você completou o cartaz de Os Anéis de Poder! Desafio de Outubro concluído!</div>}
+            {pecasDesbloqueadas===30 && <div style={{marginTop:12, background:"#22c55e", color:"#fff", borderRadius:12, padding:"12px", textAlign:"center", fontWeight:900}}>🎉 Você completou o cartaz de Harry Potter! Desafio de dezembro concluído!</div>}
           </div>
         </div>
       )}
